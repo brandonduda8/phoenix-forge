@@ -1,5 +1,8 @@
 # Phoenix Harness v1
 
+[![CI](https://github.com/brandonduda8/phoenix-forge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brandonduda8/phoenix-forge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 The body around the Phoenix brain. A stdlib-only ReAct loop
 (think → act → observe) that executes tools the model proposes.
 **The model proposes; the harness disposes.** All safety gates are enforced
