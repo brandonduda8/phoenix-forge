@@ -15,7 +15,7 @@ Design: an OpenManus-style loop plus an open-Jarvis feature map. The full design
 - `tools.py` — the tool registry: real tools, tap-gated tools, and stubs.
 - `tests/` — stdlib `unittest` suite for the safety gates, file jail, shell
   blocklist, and the loop. Run with `python3 -m unittest discover -s tests -t .`
-  (CI runs it on Python 3.11 and 3.12, plus `--self-test`).
+  (CI runs it on Python 3.11 and 3.12, plus `--self-test`, and lints with Ruff).
 
 ## Tool-call protocol
 

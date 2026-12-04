@@ -9,6 +9,17 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Lint is the one dev-only dependency; the harness itself stays stdlib-only.
+      - name: Ruff (pyflakes rules and syntax errors)
+        run: pipx run ruff==0.8.4 check --select F,E9 .
+
   test:
     runs-on: ubuntu-latest
     strategy:
