@@ -18,9 +18,12 @@ class TapGateTests(SandboxTestCase):
         self.assertIn("Nothing was executed", out)
         self.assertIn("approvals/%s.approved" % gate, out)
 
-    def test_registry_has_43_tools(self):
-        # README and tools.py docstring both state 43 tools.
-        self.assertEqual(len(self.reg), 43)
+    def test_registry_has_no_advertised_delegation_stub(self):
+        # The README and tools.py docstring count only registered capabilities.
+        self.assertEqual(len(self.reg), 42)
+        self.assertNotIn("delegate", self.reg)
+        self.assertFalse(any(entry["fn"].__name__ == "tool_delegate"
+                             for entry in self.reg.values()))
 
     def test_every_sub_gate_is_a_declared_tap_gate(self):
         for (tool, action), gate in T.SUB_GATES.items():
