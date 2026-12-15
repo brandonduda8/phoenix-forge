@@ -3,7 +3,7 @@
 
 Every tool is a plain function: fn(args: dict, ctx: dict) -> str.
 ctx carries: run_id, run_dir, approvals_dir, genesis root, workspace root.
-43 tools: real implementations plus tap-gated and honest stubs.
+42 tools: implemented capabilities and explicit permission-gated refusals.
 
 Safety gates live HERE, in code — never in the model:
   * TAP_GATED tools refuse unless state/phoenix_runs/<run_id>/approvals/<tool>.approved exists.
@@ -503,16 +503,6 @@ def tool_terminate(args, ctx):
     raise StopRun(summary)
 
 
-# ---------------------------------------------------------------- stubs (v1: not yet implemented)
-
-def _stub(name, note):
-    def fn(args, ctx):
-        return ("STUB: '%s' is not implemented in harness v1 yet. %s "
-                "I do not pretend it ran." % (name, note))
-    fn.__name__ = "tool_" + name
-    return fn
-
-
 # ---------------------------------------------------------------- registry
 
 def _t(name, desc, fn):
@@ -580,8 +570,6 @@ def build_registry():
          tool_stt_transcribe),
         ("llm_ask", "Sub-call to Gemini for heavy reasoning via the local proxy. args: {prompt, system?, model?, max_tokens?}. Honest if the proxy is down.",
          tool_llm_ask),
-        ("delegate", "Spawn a subagent for a self-contained task.",
-         _stub("delegate", "Spawning subagents is a parent-agent capability; the harness cannot do it from inside a run.")),
         ("gmail_send", "Send an email. args: {to, subject, body}. ALWAYS needs Brandon's tap.",
          tool_gmail_send),
         ("application_submit", "Submit a job application. ALWAYS Brandon's tap — the machine never submits.",
