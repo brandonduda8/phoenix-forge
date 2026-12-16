@@ -68,7 +68,7 @@ From a clone outside `~/workspace/genesis-os/phoenix-forge/harness/` the
 file_read check reports FAIL by design (see Running above); the other checks
 still run. There is no unit-test suite or CI workflow yet.
 
-## Tools (43 total)
+## Tools (42 total)
 
 Several tools wrap helper scripts from the Genesis workspace (`tools/*.py`,
 `media-generation`, `tts`) that are not part of this repo, so those tools only
@@ -99,8 +99,7 @@ plus write sub-actions: `sprint done`, `money_log add`, `growth arm/tap`,
 Always-refuse (the machine never does these on its own): `application_submit`,
 `outreach_send`, `engine_arm`, `telegram_send`.
 
-Honest stubs left: `delegate` (spawning subagents is a parent-agent
-capability, not something the harness can do from inside a run).
+No placeholder tools are advertised by the harness. Subagent delegation is not supported by this harness and is deliberately absent from the tool registry.
 
 ## Hard gates (in code, not the model)
 
